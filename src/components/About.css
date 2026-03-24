@@ -1,0 +1,100 @@
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease;
+}
+.about-grid.visible { opacity: 1; transform: translateY(0); }
+.about-text {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+.about-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 28px 0;
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.meta-item svg { color: var(--accent-cyan); flex-shrink: 0; }
+.about-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.edu-card, .cert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 20px;
+  transition: border-color 0.3s;
+}
+.edu-card:hover, .cert-card:hover { border-color: var(--border-hover); }
+.edu-card-header { margin-bottom: 24px; }
+.edu-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+.edu-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.edu-item:last-child { margin-bottom: 0; }
+.edu-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.edu-dot.cyan { background: var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan); }
+.edu-dot.green { background: var(--accent-green); box-shadow: 0 0 10px var(--accent-green); }
+.edu-item h4 { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.edu-item p { font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+.edu-meta { display: flex; gap: 16px; font-size: 12px; font-family: var(--font-mono); }
+.edu-meta span { color: var(--text-muted); }
+.edu-cgpa { color: var(--accent-green) !important; }
+
+.cert-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  margin-bottom: 20px;
+}
+.cert-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+.cert-item:last-child { margin-bottom: 0; }
+.cert-icon {
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  background: rgba(0,212,255,0.1);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+.cert-name { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
+.cert-org { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+}
